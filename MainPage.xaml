@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="eHurtadoS5.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Registro de Personas">
+
+    <VerticalStackLayout Padding="20" Spacing="10">
+
+        <Label
+            Text="Registro de Personas"
+            FontSize="28"
+            FontAttributes="Bold"
+            HorizontalOptions="Center" />
+
+        <!-- Campo oculto para guardar el ID seleccionado -->
+        <Entry
+            x:Name="txtId"
+            IsVisible="False" />
+
+        <!-- Nombre -->
+        <Entry
+            x:Name="txtNombre"
+            Placeholder="Ingrese el nombre" />
+
+        <!-- Botones -->
+        <Button
+            Text="Agregar Persona"
+            Clicked="OnAgregarPersonaClicked" />
+
+        <Button
+            Text="Actualizar Persona"
+            Clicked="OnActualizarPersonaClicked" />
+
+        <Button
+            Text="Eliminar Persona"
+            BackgroundColor="IndianRed"
+            TextColor="White"
+            Clicked="OnEliminarPersonaClicked" />
+
+        <Button
+            Text="Mostrar Personas"
+            Clicked="OnMostrarPersonasClicked" />
+
+        <!-- Lista -->
+        <CollectionView
+            x:Name="cvPersonas"
+            SelectionMode="Single"
+            SelectionChanged="OnPersonaSeleccionada">
+
+            <CollectionView.Header>
+                <Grid ColumnDefinitions="60,*" Padding="5">
+                    <Label
+                        Text="ID"
+                        FontAttributes="Bold" />
+                    <Label
+                        Grid.Column="1"
+                        Text="Nombre"
+                        FontAttributes="Bold" />
+                </Grid>
+            </CollectionView.Header>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="60,*" Padding="5">
+                        <Label Text="{Binding Id}" />
+                        <Label
+                            Grid.Column="1"
+                            Text="{Binding Nombre}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>
